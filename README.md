@@ -2,6 +2,8 @@
 
 `comic-4koma` is a Codex skill for generating 4-panel comics with a stable protagonist, panel-by-panel planning, source-faithful narration/dialogue, dramatic staging, and final 2x2 page assembly.
 
+![comic-4koma preview](examples/assets/chapter1-preview.png)
+
 It is designed around a fixed rendering constraint:
 
 - image generation is done with Codex native `image2`
@@ -15,6 +17,13 @@ It is designed around a fixed rendering constraint:
 - Stronger default manga acting and cinematic staging
 - Single-panel rerun workflow
 - Final 2x2 page assembly with manifest output
+
+## Preview
+
+The repository includes a sample preview generated from a chapter excerpt workflow:
+
+- Preview image: [`examples/assets/chapter1-preview.png`](examples/assets/chapter1-preview.png)
+- Example notes: [`examples/README.md`](examples/README.md)
 
 ## What It Does
 
