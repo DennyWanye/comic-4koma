@@ -1,0 +1,4 @@
+interface:
+  display_name: "Comic 4koma"
+  short_description: "Build 4-panel manga pages with stable heroes."
+  default_prompt: "Use $comic-4koma to turn my idea into a 4-panel full-color manga page with one consistent protagonist."

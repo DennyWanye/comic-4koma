@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "comic-4koma plan schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation_backend",
+    "title",
+    "character",
+    "page_style",
+    "panels"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "generation_backend": {
+      "type": "string",
+      "const": "codex-image2"
+    },
+    "title": {
+      "type": "string"
+    },
+    "story_summary": {
+      "type": "string"
+    },
+    "character": {
+      "type": "object",
+      "required": ["name", "appearance_lock", "outfit_lock", "prop_lock"],
+      "properties": {
+        "name": { "type": "string" },
+        "appearance_lock": { "type": "string" },
+        "outfit_lock": { "type": "string" },
+        "prop_lock": { "type": "string" }
+      }
+    },
+    "page_style": {
+      "type": "object",
+      "required": ["layout", "color", "text", "text_mode", "global_style_prompt"],
+      "properties": {
+        "layout": { "type": "string" },
+        "color": { "type": "string" },
+        "text": { "type": "boolean" },
+        "text_mode": { "type": "string" },
+        "global_style_prompt": { "type": "string" }
+      }
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "purpose",
+          "shot",
+          "prompt",
+          "narration",
+          "dialogue",
+          "expression_intensity",
+          "motion_intensity",
+          "camera_energy",
+          "performance_direction"
+        ],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "purpose": { "type": "string" },
+          "shot": { "type": "string" },
+          "prompt": { "type": "string" },
+          "narration": { "type": "string" },
+          "expression_intensity": { "type": "string" },
+          "motion_intensity": { "type": "string" },
+          "camera_energy": { "type": "string" },
+          "performance_direction": { "type": "string" },
+          "dialogue": {
+            "type": "array",
+            "maxItems": 2,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

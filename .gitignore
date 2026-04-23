@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+outputs/runs/*
+!outputs/runs/.gitkeep
+
+outputs/reviews/*
+!outputs/reviews/.gitkeep
