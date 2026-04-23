@@ -8,6 +8,14 @@ It is designed around a fixed rendering constraint:
 - local scripts prepare prompts, record artifacts, and assemble the final page
 - the skill favors panel-by-panel generation over one-shot full-page prompting
 
+## Highlights
+
+- Fixed backend contract: Codex native `image2`
+- Source-faithful narration and dialogue support
+- Stronger default manga acting and cinematic staging
+- Single-panel rerun workflow
+- Final 2x2 page assembly with manifest output
+
 ## What It Does
 
 - Converts a short story or scene into a structured 4-panel plan
@@ -16,6 +24,33 @@ It is designed around a fixed rendering constraint:
 - Defaults to stronger manga-style acting: bigger expressions, clearer poses, stronger cinematic staging
 - Supports rerunning a single failed panel instead of regenerating the whole page
 - Assembles approved panels into a final 2x2 page
+
+## Quick Start
+
+```bash
+python scripts/plan_4koma.py \
+  --input "A hero arrives, a thief runs, the hero intervenes, and time suddenly stops." \
+  --title "Station Time Stop" \
+  --hero-name "Xiao Jie"
+
+python scripts/gen_character_sheet.py --plan outputs/runs/<run_id>/plan.json
+
+python scripts/gen_panel.py --plan outputs/runs/<run_id>/plan.json --panel 1
+python scripts/gen_panel.py --plan outputs/runs/<run_id>/plan.json --panel 2
+python scripts/gen_panel.py --plan outputs/runs/<run_id>/plan.json --panel 3
+python scripts/gen_panel.py --plan outputs/runs/<run_id>/plan.json --panel 4
+```
+
+Then render with Codex native `image2`, register the panel outputs, and assemble the final page:
+
+```bash
+python scripts/render_with_image2.py \
+  --metadata outputs/runs/<run_id>/panels/panel-1/metadata.json \
+  --image-path /absolute/path/to/panel-1-attempt-1.png \
+  --review-status approved
+
+python scripts/assemble_page.py --run-dir outputs/runs/<run_id>
+```
 
 ## Directory Layout
 
@@ -138,6 +173,13 @@ Outputs:
 - Preserve source wording when the user requests faithfulness
 - Push dramatic acting by default: expressive faces, stronger gestures, clearer emotion peaks
 - Treat `render_with_image2.py` as bookkeeping only, not a renderer
+
+## Repository Notes
+
+- `README.md` is the public entrypoint for GitHub visitors
+- `SKILL.md` is the operational entrypoint for Codex
+- `outputs/` is intentionally kept empty in git except for `.gitkeep`
+- generated runs should stay local unless you intentionally add sample fixtures
 
 ## Important Limitation
 
